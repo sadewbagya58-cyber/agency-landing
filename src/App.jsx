@@ -100,7 +100,7 @@ const Navbar = () => {
                 </svg>
               </div>
               <span className="text-2xl font-bold text-white tracking-tighter">
-                Aura<span className="text-gradient">Tech</span>.
+                Aura<span className="text-gradient">Wed</span>.
               </span>
             </motion.a>
           </div>
@@ -119,7 +119,7 @@ const Navbar = () => {
               ))}
               <motion.a
                 whileTap={{ scale: 0.95 }}
-                href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+                href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
                 target="_blank" rel="noopener noreferrer"
                 className="bg-[#25D366] hover:bg-[#1ebe5a] text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all transform flex items-center gap-2 shadow-[0_0_15px_rgba(37,211,102,0.4)]"
               >
@@ -159,7 +159,7 @@ const Navbar = () => {
             ))}
             <motion.a
               whileTap={{ scale: 0.95 }}
-              href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+              href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
               target="_blank" rel="noopener noreferrer"
               className="text-[#25D366] block px-3 py-4 text-lg font-medium"
             >
@@ -204,21 +204,20 @@ const Hero = () => {
             }}
             className="text-[clamp(2.5rem,8vw,6rem)] font-bold tracking-tight mb-8 leading-[1.1] max-w-5xl mx-auto px-4"
           >
-            We Build <span className="text-gradient">High-Performance</span><br className="hidden md:block" />
-            Websites &amp; Apps For Your Business.
+            Build Your <span className="text-gradient">Dream Business</span>
           </motion.h1>
 
           <motion.p
             variants={fadeInUp}
             className="mt-6 text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 px-6"
           >
-            Transform your business with modern digital solutions. From small shops to large enterprises, we help you grow online.
+            We create modern, responsive and high performing websites that help your business grow
           </motion.p>
 
           <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center items-center px-6">
             <motion.a
               whileTap={{ scale: 0.95 }}
-              href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+              href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
               target="_blank" rel="noopener noreferrer"
               animate={{ y: [0, -5, 0] }}
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
@@ -354,7 +353,7 @@ const Services = () => {
               <p className="text-gray-400 leading-relaxed relative z-10 text-sm">{service.description}</p>
               <motion.a
                 whileTap={{ scale: 0.95 }}
-                href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+                href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
                 target="_blank" rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 text-sm text-[#25D366] font-semibold hover:underline relative z-10"
               >
@@ -649,8 +648,8 @@ const Projects = () => {
                 )}
                 {project.result && (
                   <p className={`text-sm font-medium mb-5 block px-3 py-2 rounded-lg border leading-relaxed ${project.isDesignFocused
-                      ? "text-purple-300 bg-purple-500/10 border-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.1)]"
-                      : "text-green-400 bg-green-400/10 border-green-400/20"
+                    ? "text-purple-300 bg-purple-500/10 border-purple-500/20 shadow-[0_0_15px_rgba(168,85,247,0.1)]"
+                    : "text-green-400 bg-green-400/10 border-green-400/20"
                     }`}>
                     <span className="text-white font-semibold">✅ Result:</span> {project.result}
                   </p>
@@ -752,7 +751,7 @@ const ReviewSystem = () => {
             <span className="text-sm font-medium text-purple-300">Social Proof</span>
           </div>
           <h2 className="text-[clamp(2.2rem,5vw,3.5rem)] font-bold mb-4 leading-tight">What <span className="text-gradient">Clients Say</span></h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto px-6">See why businesses trust AuraTech to power their digital growth.</p>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto px-6">See why businesses trust AuraWed to power their digital growth.</p>
         </motion.div>
 
         {/* Reviews Grid */}
@@ -769,8 +768,8 @@ const ReviewSystem = () => {
                 key={t.id}
                 variants={fadeInUp}
                 className={`glass-card rounded-[2rem] p-8 border hover:border-purple-accent/40 transition-all duration-500 flex flex-col group ${t.featured
-                    ? "border-purple-accent/35 shadow-[0_0_40px_rgba(124,58,237,0.12)] scale-[1.02] bg-white/[0.04]"
-                    : "border-white/5"
+                  ? "border-purple-accent/35 shadow-[0_0_40px_rgba(124,58,237,0.12)] scale-[1.02] bg-white/[0.04]"
+                  : "border-white/5"
                   }`}
               >
                 <div className="flex mb-5">
@@ -914,10 +913,10 @@ const WhyChooseUs = () => {
           {/* Founder Story */}
           <motion.div variants={fadeInUp}>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-white/10 mb-6">
-              <span className="text-sm font-medium text-gray-300">👤 The Human Behind AuraTech</span>
+              <span className="text-sm font-medium text-gray-300">👤 The Human Behind AuraWed</span>
             </div>
             <h2 className="text-[clamp(2.2rem,5vw,3.5rem)] font-bold mb-6 leading-tight">
-              Why Choose <span className="text-gradient">AuraTech?</span>
+              Why Choose <span className="text-gradient">AuraWed?</span>
             </h2>
             <div className="glass-card p-6 rounded-2xl border border-purple-accent/20 mb-8">
               <div className="flex items-center gap-4 mb-4">
@@ -930,12 +929,12 @@ const WhyChooseUs = () => {
                 </div>
               </div>
               <blockquote className="text-gray-300 leading-relaxed italic text-base border-l-4 border-purple-accent pl-4">
-                "AuraTech is led by a dedicated student developer from Sri Lanka 🇱🇰, focused on building affordable, high-quality digital solutions for local and global clients. I personally handle every project to ensure the highest standard of work."
+                "AuraWed is led by a dedicated student developer from Sri Lanka 🇱🇰, focused on building affordable, high-quality digital solutions for local and global clients. I personally handle every project to ensure the highest standard of work."
               </blockquote>
             </div>
             <motion.a
               whileTap={{ scale: 0.95 }}
-              href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+              href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
               target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white px-8 py-4 rounded-full font-semibold text-base transition-colors shadow-[0_0_20px_rgba(37,211,102,0.3)] w-full sm:w-auto"
             >
@@ -1061,7 +1060,7 @@ const Contact = () => {
           >
             <h2 className="text-[clamp(2rem,6vw,4.5rem)] font-bold mb-6 leading-tight px-4">Let's build something <span className="text-gradient">extraordinary</span> together.</h2>
             <p className="text-gray-400 text-lg mb-6 px-4">Whether you need a simple landing page or a complex web application, we have the expertise to bring your vision to life.</p>
-            <p className="text-xl font-bold text-white mb-10 border-l-4 border-purple-accent pl-4 ml-4">Join 10+ businesses already scaling with AuraTech.</p>
+            <p className="text-xl font-bold text-white mb-10 border-l-4 border-purple-accent pl-4 ml-4">Join 10+ businesses already scaling with AuraWed.</p>
 
             <div className="space-y-6">
               <div className="flex items-center gap-4">
@@ -1138,9 +1137,9 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
         <div className="mb-4 md:mb-0">
           <span className="text-xl font-bold text-white tracking-tighter">
-            Aura<span className="text-gradient">Tech</span>.
+            Aura<span className="text-gradient">Wed</span>.
           </span>
-          <p className="text-gray-500 text-sm mt-1">© 2026 AuraTech Agency. All rights reserved.</p>
+          <p className="text-gray-500 text-sm mt-1">© 2026 AuraWed Agency. All rights reserved.</p>
         </div>
         <div className="flex gap-8">
           <motion.a
@@ -1188,7 +1187,7 @@ const FinalCTA = () => (
           <span className="text-white">Let's build your high-converting website today.</span>
         </motion.h2>
         <motion.p variants={fadeInUp} className="text-gray-400 text-xl mb-10 max-w-2xl mx-auto">
-          Join 10+ businesses already scaling with AuraTech. Spots fill fast — secure yours now.
+          Join 10+ businesses already scaling with AuraWed. Spots fill fast — secure yours now.
         </motion.p>
         <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <motion.a
@@ -1202,7 +1201,7 @@ const FinalCTA = () => (
             Get My Free Demo <ArrowRight size={22} />
           </motion.a>
           <a
-            href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+            href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
             className="glass-card px-10 py-5 rounded-full font-bold text-xl text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2 border border-white/10 w-full sm:w-auto"
@@ -1218,7 +1217,7 @@ const FinalCTA = () => (
 const FloatingWhatsApp = () => {
   return (
     <motion.a
-      href="https://wa.me/94704479608?text=Hi%20AuraTech,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+      href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
