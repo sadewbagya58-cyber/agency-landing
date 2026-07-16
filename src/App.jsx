@@ -119,7 +119,7 @@ const Navbar = () => {
               ))}
               <motion.a
                 whileTap={{ scale: 0.95 }}
-                href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+                href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
                 target="_blank" rel="noopener noreferrer"
                 className="bg-[#25D366] hover:bg-[#1ebe5a] text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all transform flex items-center gap-2 shadow-[0_0_15px_rgba(37,211,102,0.4)]"
               >
@@ -159,7 +159,7 @@ const Navbar = () => {
             ))}
             <motion.a
               whileTap={{ scale: 0.95 }}
-              href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+              href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
               target="_blank" rel="noopener noreferrer"
               className="text-[#25D366] block px-3 py-4 text-lg font-medium"
             >
@@ -191,10 +191,6 @@ const Hero = () => {
               <span className="w-2 h-2 rounded-full bg-purple-accent animate-pulse"></span>
               <span className="text-sm font-medium text-gray-300">Available for new projects</span>
             </div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-yellow-500/40 bg-yellow-500/10 backdrop-blur-sm">
-              <span className="text-yellow-400 text-sm">⚡</span>
-              <span className="text-sm font-semibold text-yellow-300">Limited: Only 2 project slots available for April.</span>
-            </div>
           </motion.div>
 
           <motion.h1
@@ -217,7 +213,7 @@ const Hero = () => {
           <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center items-center px-6">
             <motion.a
               whileTap={{ scale: 0.95 }}
-              href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+              href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
               target="_blank" rel="noopener noreferrer"
               animate={{ y: [0, -5, 0] }}
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
@@ -353,7 +349,7 @@ const Services = () => {
               <p className="text-gray-400 leading-relaxed relative z-10 text-sm">{service.description}</p>
               <motion.a
                 whileTap={{ scale: 0.95 }}
-                href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+                href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
                 target="_blank" rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center gap-2 text-sm text-[#25D366] font-semibold hover:underline relative z-10"
               >
@@ -934,7 +930,7 @@ const WhyChooseUs = () => {
             </div>
             <motion.a
               whileTap={{ scale: 0.95 }}
-              href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+              href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
               target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white px-8 py-4 rounded-full font-semibold text-base transition-colors shadow-[0_0_20px_rgba(37,211,102,0.3)] w-full sm:w-auto"
             >
@@ -1178,10 +1174,6 @@ const FinalCTA = () => (
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
       >
-        <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-yellow-500/40 bg-yellow-500/10 mb-6">
-          <span className="text-yellow-400 text-sm">⚡</span>
-          <span className="text-sm font-semibold text-yellow-300">Limited: Only 2 project slots available for April</span>
-        </motion.div>
         <motion.h2 variants={fadeInUp} className="text-[clamp(2.2rem,7vw,4rem)] font-bold mb-6 leading-[1.1] px-4">
           Ready to <span className="text-gradient">grow your business?</span><br />
           <span className="text-white">Let's build your high-converting website today.</span>
@@ -1201,7 +1193,7 @@ const FinalCTA = () => (
             Get My Free Demo <ArrowRight size={22} />
           </motion.a>
           <a
-            href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+            href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
             className="glass-card px-10 py-5 rounded-full font-bold text-xl text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2 border border-white/10 w-full sm:w-auto"
@@ -1217,7 +1209,7 @@ const FinalCTA = () => (
 const FloatingWhatsApp = () => {
   return (
     <motion.a
-      href="https://wa.me/94704479608?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
+      href="https://wa.me/94761434289?text=Hi%20AuraWed,%20I'm%20interested%20in%20building%20a%20high-converting%20website%20for%20my%20business."
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
