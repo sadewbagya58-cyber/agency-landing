@@ -59,8 +59,8 @@ export const TermsPage = () => {
               Budget ranges shown on the Contact page are non-binding planning indicators only.
               Formal quotes are issued after reviewing detailed project requirements. Final fees,
               currency, milestone schedules, deposits, and payment terms are specified in each
-              project&apos;s written agreement and invoice. Work typically commences following
-              written approval and initial deposit settlement as defined in that agreement.
+              project&apos;s written agreement and invoice. Where applicable, project work begins
+              following written approval and any initial payment terms set out in that agreement.
             </p>
           </section>
 

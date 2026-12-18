@@ -88,7 +88,7 @@ export const TurnstileWidget = ({ siteKey, resetKey = 0, onTokenChange }) => {
       <div className="rounded-lg border border-white/[0.08] bg-bg-primary/70 px-4 py-3 flex items-start gap-2.5 text-xs text-text-secondary">
         <ShieldAlert size={15} className="text-text-secondary shrink-0 mt-0.5" />
         <span>
-          Cloudflare Turnstile bot protection is awaiting site key configuration (
+          Spam verification widget is awaiting site key configuration (
           <code className="font-mono text-text-primary">VITE_TURNSTILE_SITE_KEY</code>). Honeypot
           screening remains active.
         </span>

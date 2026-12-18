@@ -50,8 +50,13 @@ This document explains how to configure the Phase 4 free-tier lead-generation in
 4. Add `GOOGLE_APPS_SCRIPT_WEBHOOK_URL` and `GOOGLE_APPS_SCRIPT_SECRET` in Vercel environment variables.
 
 ### Step B — Enable Cloudflare Turnstile (Optional Free Tier)
-1. Create a free Turnstile widget in Cloudflare Dashboard (`auraweb.lk` + `localhost` for testing).
-2. Add `VITE_TURNSTILE_SITE_KEY` (public) and `TURNSTILE_SECRET_KEY` (server-only) to environment variables.
+1. Create a free Turnstile widget in Cloudflare Dashboard (`auraweb.lk`, `www.auraweb.lk`, and any preview/localhost hostnames you want to test).
+2. Add `VITE_TURNSTILE_SITE_KEY` (public) and `TURNSTILE_SECRET_KEY` (server-only) to Vercel Environment Variables (enable for both **Production** and **Preview** if testing on Preview).
+3. *(Optional)* Set `TURNSTILE_ALLOWED_HOSTNAMES=auraweb.lk,www.auraweb.lk` in Production to enforce strict hostname matching on server-side Turnstile verification.
+
+### Step C — Enable Preview Email Testing (Optional)
+- In Vercel Project Settings → Environment Variables, `GOOGLE_APPS_SCRIPT_WEBHOOK_URL`, `GOOGLE_APPS_SCRIPT_SECRET`, and `CONTACT_RECIPIENT_EMAIL` must also have the **Preview** environment checkbox enabled if you want Preview deployments to deliver real test emails to `sadewbagya58@gmail.com`.
+- Also verify that your deployed Google Apps Script Web App (`script.google.com`) matches the latest hardened code in `docs/google-apps-script-template.gs` with `SHARED_SECRET` set in Script Properties matching `GOOGLE_APPS_SCRIPT_SECRET`.
 
 ### Step C — Enable Discovery Call Scheduling (Optional Free Tier)
 - **Cal.com Free (Recommended):** Unlimited event types, timezone detection, Google Calendar sync, no credit card.

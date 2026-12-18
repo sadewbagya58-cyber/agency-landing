@@ -273,3 +273,96 @@ test('Google Apps Script: network failure fails delivery with 502', async () => 
   assert.equal(res.json().ok, false);
   assert.equal(res.json().code, 'EMAIL_DELIVERY_FAILED');
 });
+
+test('Turnstile: missing token returns 400 TURNSTILE_REQUIRED when secret is configured', async () => {
+  const handler = createContactHandler({
+    env: {
+      TURNSTILE_SECRET_KEY: 'turnstile-secret-123',
+      GOOGLE_APPS_SCRIPT_WEBHOOK_URL: 'https://script.google.com/macros/s/mock/exec',
+    },
+    rateLimiter: createRateLimiter(),
+  });
+
+  const res = createMockRes();
+  await handler(
+    {
+      method: 'POST',
+      headers: { 'x-forwarded-for': '2.2.2.5', host: 'www.auraweb.lk' },
+      body: VALID_PAYLOAD,
+    },
+    res
+  );
+
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.json().ok, false);
+  assert.equal(res.json().code, 'TURNSTILE_REQUIRED');
+});
+
+test('Turnstile: expired or reused token (timeout-or-duplicate) returns 400 TURNSTILE_FAILED', async () => {
+  const mockFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      success: false,
+      'error-codes': ['timeout-or-duplicate'],
+    }),
+  });
+
+  const handler = createContactHandler({
+    env: {
+      TURNSTILE_SECRET_KEY: 'turnstile-secret-123',
+      GOOGLE_APPS_SCRIPT_WEBHOOK_URL: 'https://script.google.com/macros/s/mock/exec',
+    },
+    fetchImpl: mockFetch,
+    rateLimiter: createRateLimiter(),
+  });
+
+  const res = createMockRes();
+  await handler(
+    {
+      method: 'POST',
+      headers: { 'x-forwarded-for': '2.2.2.6', host: 'www.auraweb.lk' },
+      body: { ...VALID_PAYLOAD, turnstileToken: 'used-token-123' },
+    },
+    res
+  );
+
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.json().ok, false);
+  assert.equal(res.json().code, 'TURNSTILE_FAILED');
+  assert.match(res.json().message, /expired or was already used/i);
+});
+
+test('Turnstile: mismatched hostname returns 400 TURNSTILE_FAILED', async () => {
+  const mockFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      success: true,
+      hostname: 'evil.example',
+    }),
+  });
+
+  const handler = createContactHandler({
+    env: {
+      TURNSTILE_SECRET_KEY: 'turnstile-secret-123',
+      GOOGLE_APPS_SCRIPT_WEBHOOK_URL: 'https://script.google.com/macros/s/mock/exec',
+    },
+    fetchImpl: mockFetch,
+    rateLimiter: createRateLimiter(),
+  });
+
+  const res = createMockRes();
+  await handler(
+    {
+      method: 'POST',
+      headers: { 'x-forwarded-for': '2.2.2.7', host: 'www.auraweb.lk' },
+      body: { ...VALID_PAYLOAD, turnstileToken: 'token-wrong-host' },
+    },
+    res
+  );
+
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.json().ok, false);
+  assert.equal(res.json().code, 'TURNSTILE_FAILED');
+});

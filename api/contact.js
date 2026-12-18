@@ -78,7 +78,14 @@ async function parseRequestBody(req) {
   });
 }
 
-async function verifyTurnstileToken({ secretKey, token, remoteIp, fetchImpl }) {
+async function verifyTurnstileToken({
+  secretKey,
+  token,
+  remoteIp,
+  expectedHostname,
+  allowedHostnames,
+  fetchImpl,
+}) {
   const form = new URLSearchParams({
     secret: secretKey,
     response: token,
@@ -98,7 +105,26 @@ async function verifyTurnstileToken({ secretKey, token, remoteIp, fetchImpl }) {
   }
 
   const result = await response.json();
-  return { ok: Boolean(result?.success) };
+  if (!result?.success) {
+    const errorCodes = Array.isArray(result?.['error-codes']) ? result['error-codes'] : [];
+    const expiredOrUsed = errorCodes.includes('timeout-or-duplicate');
+    return { ok: false, expiredOrUsed };
+  }
+
+  // Validate Turnstile token hostname when reported by Cloudflare
+  const tokenHostname =
+    typeof result.hostname === 'string' ? result.hostname.trim().toLowerCase() : '';
+  if (tokenHostname) {
+    if (allowedHostnames.length > 0) {
+      if (!allowedHostnames.includes(tokenHostname)) {
+        return { ok: false, hostnameMismatch: true };
+      }
+    } else if (expectedHostname && tokenHostname !== expectedHostname) {
+      return { ok: false, hostnameMismatch: true };
+    }
+  }
+
+  return { ok: true };
 }
 
 async function sendViaResend({ apiKey, fromEmail, recipientEmail, inquiry, emailContent, fetchImpl }) {
@@ -244,18 +270,30 @@ export function createContactHandler({
         });
       }
 
+      const rawHostHeader = req.headers?.['x-forwarded-host'] || req.headers?.host || '';
+      const requestHostname = String(rawHostHeader).split(',')[0].trim().split(':')[0].toLowerCase();
+      const allowedHostnames = (env.TURNSTILE_ALLOWED_HOSTNAMES || '')
+        .split(',')
+        .map((h) => h.trim().toLowerCase())
+        .filter(Boolean);
+
       try {
         const turnstileCheck = await verifyTurnstileToken({
           secretKey: turnstileSecret,
           token: inquiry.turnstileToken,
           remoteIp: clientIp,
+          expectedHostname: requestHostname,
+          allowedHostnames,
           fetchImpl,
         });
         if (!turnstileCheck.ok) {
+          const message = turnstileCheck.expiredOrUsed
+            ? 'Security verification expired or was already used. Please complete the check again.'
+            : 'Security verification failed. Please refresh the check and try again.';
           return sendJson(res, 400, {
             ok: false,
             code: 'TURNSTILE_FAILED',
-            message: 'Security verification failed. Please refresh the check and try again.',
+            message,
           });
         }
       } catch {

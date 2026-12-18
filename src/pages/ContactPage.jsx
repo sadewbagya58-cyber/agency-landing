@@ -188,6 +188,10 @@ export const ContactPage = () => {
         setStatusMessage(
           result.message || 'Your project inquiry has been delivered to the AuraWeb team.'
         );
+        if (turnstileConfigured) {
+          setTurnstileToken('');
+          setTurnstileResetKey((k) => k + 1);
+        }
         return;
       }
 
@@ -226,6 +230,10 @@ export const ContactPage = () => {
       }
 
       // 503 EMAIL_NOT_CONFIGURED, 404 static preview, or 502 upstream unavailable -> honest fallback
+      if (turnstileConfigured) {
+        setTurnstileToken('');
+        setTurnstileResetKey((k) => k + 1);
+      }
       setSubmitState('unavailable');
       setStatusMessage(
         result?.message ||
