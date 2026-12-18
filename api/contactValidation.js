@@ -57,8 +57,6 @@ export function validateInquiryPayload(raw) {
   const budget = typeof raw.budget === 'string' ? raw.budget.trim() : '';
   const timeline = typeof raw.timeline === 'string' ? raw.timeline.trim() : '';
   const description = typeof raw.description === 'string' ? raw.description.trim() : '';
-  const turnstileToken =
-    typeof raw.turnstileToken === 'string' ? raw.turnstileToken.trim() : '';
 
   if (fullName.length < 2 || fullName.length > 100 || HEADER_INJECTION_REGEX.test(fullName)) {
     errors.fullName = 'Full name must be between 2 and 100 characters.';
@@ -107,7 +105,6 @@ export function validateInquiryPayload(raw) {
       budget,
       timeline,
       description,
-      turnstileToken,
     },
   };
 }

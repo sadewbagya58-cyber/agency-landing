@@ -78,55 +78,6 @@ async function parseRequestBody(req) {
   });
 }
 
-async function verifyTurnstileToken({
-  secretKey,
-  token,
-  remoteIp,
-  expectedHostname,
-  allowedHostnames,
-  fetchImpl,
-}) {
-  const form = new URLSearchParams({
-    secret: secretKey,
-    response: token,
-  });
-  if (remoteIp && remoteIp !== 'unknown') {
-    form.set('remoteip', remoteIp);
-  }
-
-  const response = await fetchImpl('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: form.toString(),
-  });
-
-  if (!response.ok) {
-    return { ok: false, upstreamError: true };
-  }
-
-  const result = await response.json();
-  if (!result?.success) {
-    const errorCodes = Array.isArray(result?.['error-codes']) ? result['error-codes'] : [];
-    const expiredOrUsed = errorCodes.includes('timeout-or-duplicate');
-    return { ok: false, expiredOrUsed };
-  }
-
-  // Validate Turnstile token hostname when reported by Cloudflare
-  const tokenHostname =
-    typeof result.hostname === 'string' ? result.hostname.trim().toLowerCase() : '';
-  if (tokenHostname) {
-    if (allowedHostnames.length > 0) {
-      if (!allowedHostnames.includes(tokenHostname)) {
-        return { ok: false, hostnameMismatch: true };
-      }
-    } else if (expectedHostname && tokenHostname !== expectedHostname) {
-      return { ok: false, hostnameMismatch: true };
-    }
-  }
-
-  return { ok: true };
-}
-
 async function sendViaResend({ apiKey, fromEmail, recipientEmail, inquiry, emailContent, fetchImpl }) {
   const response = await fetchImpl('https://api.resend.com/emails', {
     method: 'POST',
@@ -259,52 +210,6 @@ export function createContactHandler({
     }
 
     const inquiry = validation.data;
-    const turnstileSecret = (env.TURNSTILE_SECRET_KEY || '').trim();
-
-    if (turnstileSecret) {
-      if (!inquiry.turnstileToken) {
-        return sendJson(res, 400, {
-          ok: false,
-          code: 'TURNSTILE_REQUIRED',
-          message: 'Please complete the security verification check before submitting.',
-        });
-      }
-
-      const rawHostHeader = req.headers?.['x-forwarded-host'] || req.headers?.host || '';
-      const requestHostname = String(rawHostHeader).split(',')[0].trim().split(':')[0].toLowerCase();
-      const allowedHostnames = (env.TURNSTILE_ALLOWED_HOSTNAMES || '')
-        .split(',')
-        .map((h) => h.trim().toLowerCase())
-        .filter(Boolean);
-
-      try {
-        const turnstileCheck = await verifyTurnstileToken({
-          secretKey: turnstileSecret,
-          token: inquiry.turnstileToken,
-          remoteIp: clientIp,
-          expectedHostname: requestHostname,
-          allowedHostnames,
-          fetchImpl,
-        });
-        if (!turnstileCheck.ok) {
-          const message = turnstileCheck.expiredOrUsed
-            ? 'Security verification expired or was already used. Please complete the check again.'
-            : 'Security verification failed. Please refresh the check and try again.';
-          return sendJson(res, 400, {
-            ok: false,
-            code: 'TURNSTILE_FAILED',
-            message,
-          });
-        }
-      } catch {
-        return sendJson(res, 502, {
-          ok: false,
-          code: 'TURNSTILE_UNAVAILABLE',
-          message: 'Unable to reach security verification service. Please use WhatsApp or retry.',
-        });
-      }
-    }
-
     const resendApiKey = (env.RESEND_API_KEY || '').trim();
     const appsScriptUrl = (env.GOOGLE_APPS_SCRIPT_WEBHOOK_URL || '').trim();
     const recipientEmail = (env.CONTACT_RECIPIENT_EMAIL || DEFAULT_RECIPIENT_EMAIL).trim();

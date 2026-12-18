@@ -14,7 +14,6 @@ export const SITE_CONFIG = {
   whatsappDefaultMessage:
     "Hi AuraWeb Digital Agency, I'd like to discuss a software engineering or web development project.",
   contactEndpoint: (import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact').trim(),
-  turnstileSiteKey: (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim(),
   discoveryCallUrl: safeDiscoveryUrl,
   buildWhatsAppUrl(customText) {
     const message = customText || this.whatsappDefaultMessage;

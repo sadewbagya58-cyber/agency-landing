@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { CONTACT_FORM_OPTIONS } from '../data/company';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { TurnstileWidget } from '../components/TurnstileWidget';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { cn } from '../utils/cn';
 
@@ -39,8 +38,6 @@ export const ContactPage = () => {
 
   const [formData, setFormData] = useState(INITIAL_STATE);
   const [errors, setErrors] = useState({});
-  const [turnstileToken, setTurnstileToken] = useState('');
-  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   // 'idle' | 'submitting' | 'sent' | 'unavailable' | 'error'
   const [submitState, setSubmitState] = useState('idle');
@@ -49,7 +46,6 @@ export const ContactPage = () => {
   const [copied, setCopied] = useState(false);
 
   const selectedService = formData.service ?? validRequestedService;
-  const turnstileConfigured = Boolean(SITE_CONFIG.turnstileSiteKey);
 
   usePageMeta({
     title: 'Contact & Start a Project | AuraWeb Digital Agency',
@@ -57,13 +53,6 @@ export const ContactPage = () => {
       'Submit a structured project inquiry for Business Website Development, Custom Web Applications, or SaaS Platform Engineering.',
     path: '/contact',
   });
-
-  const handleTurnstileTokenChange = useCallback((token) => {
-    setTurnstileToken(token);
-    if (token) {
-      setErrors((prev) => ({ ...prev, turnstile: '' }));
-    }
-  }, []);
 
   const validate = () => {
     const nextErrors = {};
@@ -93,9 +82,6 @@ export const ContactPage = () => {
     }
     if (description.length < 20 || description.length > 3000) {
       nextErrors.description = 'Please describe your project (20–3,000 characters).';
-    }
-    if (turnstileConfigured && !turnstileToken) {
-      nextErrors.turnstile = 'Please complete the security verification check.';
     }
 
     return nextErrors;
@@ -152,7 +138,6 @@ export const ContactPage = () => {
       timeline: formData.timeline,
       description: formData.description.trim(),
       website: formData.websiteHoneypot,
-      turnstileToken,
     };
 
     const fingerprint = JSON.stringify({
@@ -188,10 +173,6 @@ export const ContactPage = () => {
         setStatusMessage(
           result.message || 'Your project inquiry has been delivered to the AuraWeb team.'
         );
-        if (turnstileConfigured) {
-          setTurnstileToken('');
-          setTurnstileResetKey((k) => k + 1);
-        }
         return;
       }
 
@@ -199,25 +180,6 @@ export const ContactPage = () => {
         setErrors(result.errors);
         setSubmitState('error');
         setStatusMessage(result.message || 'Please review the highlighted fields.');
-        if (turnstileConfigured) {
-          setTurnstileToken('');
-          setTurnstileResetKey((k) => k + 1);
-        }
-        return;
-      }
-
-      if (
-        response.status === 400 &&
-        (result?.code === 'TURNSTILE_REQUIRED' || result?.code === 'TURNSTILE_FAILED')
-      ) {
-        setErrors((prev) => ({
-          ...prev,
-          turnstile: result.message || 'Security verification failed. Please retry.',
-        }));
-        setTurnstileToken('');
-        setTurnstileResetKey((k) => k + 1);
-        setSubmitState('error');
-        setStatusMessage(result.message);
         return;
       }
 
@@ -230,10 +192,6 @@ export const ContactPage = () => {
       }
 
       // 503 EMAIL_NOT_CONFIGURED, 404 static preview, or 502 upstream unavailable -> honest fallback
-      if (turnstileConfigured) {
-        setTurnstileToken('');
-        setTurnstileResetKey((k) => k + 1);
-      }
       setSubmitState('unavailable');
       setStatusMessage(
         result?.message ||
@@ -260,8 +218,6 @@ export const ContactPage = () => {
   const handleReset = () => {
     setFormData(INITIAL_STATE);
     setErrors({});
-    setTurnstileToken('');
-    setTurnstileResetKey((k) => k + 1);
     setSubmitState('idle');
     setStatusMessage('');
   };
@@ -675,17 +631,6 @@ export const ContactPage = () => {
                       <p id="error-description" className="text-xs text-red-400 mt-1.5">
                         {errors.description}
                       </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <TurnstileWidget
-                      siteKey={SITE_CONFIG.turnstileSiteKey}
-                      resetKey={turnstileResetKey}
-                      onTokenChange={handleTurnstileTokenChange}
-                    />
-                    {errors.turnstile && (
-                      <p className="text-xs text-red-400">{errors.turnstile}</p>
                     )}
                   </div>
 
