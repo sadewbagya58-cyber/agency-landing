@@ -1,16 +1,35 @@
-# React + Vite
+# AuraWeb Digital Agency
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Official web application for **AuraWeb Digital Agency** (`https://auraweb.lk`), built with React 19, Vite, Tailwind CSS v4, and Framer Motion.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React 19 + Vite
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with custom design tokens
+- **Animations:** Framer Motion
+- **Icons:** Lucide React & React Icons
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+├── assets/       # Local static assets
+├── components/   # Reusable UI and section components
+├── data/         # Static configuration and content data
+├── hooks/        # Custom React hooks
+├── layouts/      # Page layout wrappers
+├── pages/        # Route-level page components
+├── styles/       # Global stylesheet and Tailwind v4 theme tokens
+├── utils/        # Utility helpers (class merging, animation presets)
+├── App.jsx       # Root application component
+└── main.jsx      # Application entry point
+```
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev      # Start development server
+npm run build    # Build production bundle
+npm run lint     # Run ESLint checks
+npm run preview  # Preview production build locally
+```
