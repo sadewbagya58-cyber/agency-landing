@@ -3,6 +3,8 @@ export const ALLOWED_SERVICES = [
   'Custom Web Application',
   'SaaS Platform Development',
   'E-commerce Development',
+  'Social Media Management',
+  'Video Production & Editing',
   'Other',
 ];
 

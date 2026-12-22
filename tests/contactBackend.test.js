@@ -244,3 +244,33 @@ test('Google Apps Script: network failure fails delivery with 502', async () => 
   assert.equal(res.json().ok, false);
   assert.equal(res.json().code, 'EMAIL_DELIVERY_FAILED');
 });
+
+test('accepts Social Media Management and Video Production & Editing service inquiries', async () => {
+  for (const service of ['Social Media Management', 'Video Production & Editing']) {
+    let sentSubject = '';
+    const mockFetch = async (_url, options) => {
+      sentSubject = JSON.parse(options.body).subject;
+      return { ok: true, json: async () => ({ id: 'mock_media_inquiry' }) };
+    };
+
+    const handler = createContactHandler({
+      env: { RESEND_API_KEY: 'test-resend' },
+      fetchImpl: mockFetch,
+      rateLimiter: createRateLimiter(),
+    });
+
+    const res = createMockRes();
+    await handler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '2.2.2.8' },
+        body: { ...VALID_PAYLOAD, service },
+      },
+      res
+    );
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.json().ok, true);
+    assert.ok(sentSubject.includes(service));
+  }
+});

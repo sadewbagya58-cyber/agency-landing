@@ -3,7 +3,7 @@ import { FaDribbble, FaLinkedin } from 'react-icons/fa';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { LEGAL_LINKS, NAV_LINKS, SITE_CONFIG } from '../data/siteConfig';
-import { SERVICE_PILLARS } from '../data/services';
+import { ALL_SERVICE_PILLARS } from '../data/services';
 import { FEATURED_PROJECTS } from '../data/projects';
 
 export const Footer = () => {
@@ -65,10 +65,10 @@ export const Footer = () => {
               Services
             </h3>
             <ul className="space-y-2.5">
-              {SERVICE_PILLARS.map((service) => (
+              {ALL_SERVICE_PILLARS.map((service) => (
                 <li key={service.id}>
                   <Link
-                    to={`/services#${service.id}`}
+                    to={service.detailTo}
                     className="text-sm text-text-secondary hover:text-text-primary transition-colors"
                   >
                     {service.title}

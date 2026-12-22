@@ -122,6 +122,8 @@ export const CONTACT_FORM_OPTIONS = {
     'Custom Web Application',
     'SaaS Platform Development',
     'E-commerce Development',
+    'Social Media Management',
+    'Video Production & Editing',
     'Other',
   ],
   budgets: [

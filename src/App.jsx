@@ -7,6 +7,14 @@ import { HomePage } from './pages/HomePage';
 const ServicesPage = lazy(() =>
   import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
 );
+const SocialMediaServicePage = lazy(() =>
+  import('./pages/SocialMediaServicePage').then((m) => ({ default: m.SocialMediaServicePage }))
+);
+const VideoProductionServicePage = lazy(() =>
+  import('./pages/VideoProductionServicePage').then((m) => ({
+    default: m.VideoProductionServicePage,
+  }))
+);
 const WorkPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.WorkPage })));
 const CaseStudyPage = lazy(() =>
   import('./pages/CaseStudyPage').then((m) => ({ default: m.CaseStudyPage }))
@@ -34,6 +42,14 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={withSuspense(<ServicesPage />)} />
+          <Route
+            path="/services/social-media-management"
+            element={withSuspense(<SocialMediaServicePage />)}
+          />
+          <Route
+            path="/services/video-production"
+            element={withSuspense(<VideoProductionServicePage />)}
+          />
           <Route path="/work" element={withSuspense(<WorkPage />)} />
           <Route path="/work/:slug" element={withSuspense(<CaseStudyPage />)} />
           <Route path="/about" element={withSuspense(<AboutPage />)} />

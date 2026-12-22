@@ -89,3 +89,81 @@ export const SERVICE_PILLARS = [
     technologies: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase', 'Vercel'],
   },
 ];
+
+export const CREATIVE_SERVICE_PILLARS = [
+  {
+    id: 'social-media-management',
+    number: '04',
+    iconName: 'share',
+    title: 'Social Media Management',
+    inquiryValue: 'Social Media Management',
+    detailTo: '/services/social-media-management',
+    shortDescription:
+      'Build a stronger social presence with strategic content, engaging designs, and consistent social media communication.',
+    overview:
+      'We help businesses maintain a professional and consistent social media presence through creative content, promotional designs, content planning, and social media support. Our approach combines visual storytelling, platform-appropriate content, and practical communication to help brands present themselves professionally online.',
+    capabilities: [
+      'Social Media Post Design',
+      'Instagram Stories Design',
+      'Promotional Campaign Designs',
+      'Content Planning',
+      'Social Media Content Creation',
+      'Optional Account Management',
+    ],
+    platforms: ['Instagram', 'Facebook', 'TikTok'],
+    deliverables: [
+      'Platform-ready visual content',
+      'Consistent brand presentation',
+      'Promotional graphics',
+      'Content planning support',
+      'Creative campaign concepts',
+      'Optional account management based on the agreed scope',
+    ],
+  },
+  {
+    id: 'video-production',
+    number: '05',
+    iconName: 'film',
+    title: 'Video Production & Editing',
+    inquiryValue: 'Video Production & Editing',
+    detailTo: '/services/video-production',
+    shortDescription:
+      'Create powerful visual stories through professional video editing, motion graphics, and AI-assisted video production.',
+    overview:
+      'We create and edit engaging video content for brands, businesses, digital platforms, and online campaigns. From editing existing footage to producing AI-assisted video concepts, we combine storytelling, visual effects, motion design, and sound to create polished video content for different platforms and purposes.',
+    capabilities: [
+      'Social Media Reels',
+      'Commercial Videos',
+      'Video Editing',
+      'AI Video Production',
+      'Logo Animation',
+      'Motion Graphics',
+      'SaaS / Product Demo Videos',
+      'Promotional Videos',
+    ],
+    categories: [
+      'Social Media Reels',
+      'Commercial Videos',
+      'Video Editing',
+      'AI Video Production',
+      'Logo Animation',
+      'Motion Graphics',
+      'SaaS/Product Demo Videos',
+      'Promotional Videos',
+    ],
+    deliverables: [
+      'Platform-formatted 16:9 widescreen and 9:16 vertical MP4 exports',
+      'Custom motion graphics, pacing, transitions, and sound polish',
+      'Animated brand logo reveals and commercial intro sequences',
+      'AI-assisted commercial and SaaS promotional video edits',
+    ],
+  },
+];
+
+export const ALL_SERVICE_PILLARS = [
+  ...SERVICE_PILLARS.map((service) => ({
+    ...service,
+    detailTo: `/services#${service.id}`,
+  })),
+  ...CREATIVE_SERVICE_PILLARS,
+];
