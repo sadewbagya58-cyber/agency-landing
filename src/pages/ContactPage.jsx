@@ -2,12 +2,9 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
-  Calendar,
   Check,
   CheckCircle2,
   Copy,
-  ExternalLink,
-  Info,
   MessageCircle,
   Send,
 } from 'lucide-react';
@@ -243,8 +240,8 @@ export const ContactPage = () => {
 
       <section className="py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Guidance, WhatsApp & Optional Discovery Call */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Left Direct Inquiry Channel */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="surface-card rounded-2xl p-6">
               <h2 className="text-lg font-bold text-text-primary mb-3">Direct Inquiry Channel</h2>
               <p className="text-sm text-text-secondary leading-relaxed mb-5">
@@ -259,52 +256,6 @@ export const ContactPage = () => {
               >
                 <MessageCircle size={17} /> Message on WhatsApp ({SITE_CONFIG.whatsappDisplay})
               </a>
-            </div>
-
-            {/* Configurable Discovery Call Card */}
-            <div className="surface-card rounded-2xl p-6 space-y-3">
-              <div className="flex items-center gap-2.5">
-                <Calendar size={18} className="text-accent-secondary shrink-0" />
-                <h2 className="text-base font-bold text-text-primary">Discovery Call Scheduling</h2>
-              </div>
-              {SITE_CONFIG.discoveryCallUrl ? (
-                <>
-                  <p className="text-sm text-text-secondary leading-relaxed">
-                    Schedule a 1-on-1 discovery call in your local timezone to review technical
-                    requirements and project scope.
-                  </p>
-                  <a
-                    href={SITE_CONFIG.discoveryCallUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-accent-primary hover:bg-blue-500 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
-                  >
-                    Book a Discovery Call <ExternalLink size={14} />
-                  </a>
-                </>
-              ) : (
-                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                  Calendar booking integration (Cal.com / Calendly) is ready for activation once a
-                  booking URL is configured via{' '}
-                  <code className="font-mono text-text-primary">VITE_DISCOVERY_CALL_URL</code>.
-                  Please use the project inquiry form or WhatsApp in the meantime.
-                </p>
-              )}
-            </div>
-
-            <div className="surface-card rounded-2xl p-6 space-y-2.5">
-              <div className="flex items-start gap-2.5 text-accent-secondary">
-                <Info size={18} className="shrink-0 mt-0.5" />
-                <h3 className="text-sm font-semibold text-text-primary">
-                  Electronic Delivery &amp; Fallback
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                Submitted inquiries route through our serverless validation API (
-                <code className="font-mono text-text-primary">{SITE_CONFIG.contactEndpoint}</code>
-                ). If automated email delivery is not configured in the active environment, your
-                validated brief is presented cleanly for instant WhatsApp dispatch.
-              </p>
             </div>
           </div>
 
